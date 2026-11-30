@@ -44,13 +44,32 @@ An experimental reasoning-architecture project. Only high-level, non-confidentia
 
 ### [PhysX-Web](https://github.com/Arihant-Bharanidharan/PhysX-Web_port)
 
-**Browser-native physics and scientific-simulation infrastructure.**
+**Browser-native multiphysics, graphics and scientific computing SDK.**
 
-The architecture spans native C++ and CUDA compute paths, WebAssembly and WebGPU backends, and a TypeScript SDK. Its simulation scope includes rigid-body physics; PBD, FEM, and deformable simulation; fluids and destruction; and Cantera- and TChem-derived thermochemistry. Additional integration work covers Three.js WebGPU rendering, compute path tracing, neural denoising, atmospheric and volumetric-cloud effects, spatial audio and acoustic propagation, and character animation with inverse kinematics and retargeting; these areas remain at varying verification statuses rather than release-ready features. A unified SDK exposes SIMPLE, ADVANCED, and RAW APIs with lossless progressive asset delivery.
+Originally conceived as a web-oriented port of NVIDIA PhysX, the project has evolved into a unified simulation and rendering infrastructure spanning native C++, CUDA, WebAssembly, WebGPU and TypeScript.
 
-**Status:** V1.0 is under development. M32 optimization remains partial; release readiness and universal hardware compatibility are not claimed.
+| Subsystem | Capabilities |
+|---|---|
+| Physics | Rigid bodies, collision detection, constraints, PBD and FEM |
+| Multiphysics | Fluids, deformables, destruction and coupled simulation |
+| Thermochemistry | Cantera, TChem and chemical kinetics |
+| Rendering | Three.js WebGPU, PBR materials, dynamic lighting and shadows |
+| Advanced graphics | Compute path tracing, global illumination, reflections and subsurface scattering |
+| Atmospheric rendering | Bruneton scattering, volumetric clouds and fog |
+| Image reconstruction | OIDN neural denoising and spatial/temporal reconstruction |
+| Audio | HRTF spatial audio, acoustic occlusion and geometric sound propagation |
+| Animation | Skeletal animation, state machines, inverse kinematics and retargeting |
+| Geometry | Mesh processing, Boolean operations, UV unwrapping and collision cooking |
+| Assets | Multi-format import/export and resource management |
+| World management | Region streaming, checkpoints, recording and replay |
 
-Built on NVIDIA PhysX, Blast, and Flow, together with Cantera, TChem, and Three.js. Credit belongs to their maintainers and contributors; no endorsement is implied.
+The Genesis SDK provides unified **SIMPLE, ADVANCED and RAW APIs**, designed for scientific simulations, interactive 3D applications, game engines and browser-native development environments.
+
+**Current development:** Hardware-specific optimization, strictly lossless asset compression, progressive game delivery and Windows/Linux compatibility.
+
+**Status:** V1.0 in development. Individual capabilities have backend-specific verification coverage; comprehensive platform qualification remains ongoing.
+
+Built upon NVIDIA PhysX, Blast, Flow, Cantera, TChem, Three.js and other open-source technologies. Unofficial integration; no upstream endorsement is implied.
 
 ### [APAX](https://github.com/Arihant-Bharanidharan/Opencode-APAX)
 
