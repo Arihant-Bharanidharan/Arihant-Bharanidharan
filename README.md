@@ -34,7 +34,7 @@ An experimental program investigating alternatives to conventional transformer-c
 
 ### XStomata
 
-A research line in persistent episodic memory for reasoning systems. Its focus is transactional state management, reconstruction of recurrent state, and interfaces through which memory can be consumed by reasoning pipelines. This describes the research direction rather than a reported performance result.
+A research line in persistent neural computing substrate.for reasoning systems. Its focus is transactional state management, reconstruction of recurrent state, and interfaces through which memory can be consumed by reasoning pipelines. This describes the research direction rather than a reported performance result.
 
 ### XARC
 
