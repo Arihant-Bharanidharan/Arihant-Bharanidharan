@@ -65,9 +65,17 @@ Originally conceived as a web-oriented port of NVIDIA PhysX, the project has evo
 
 The Genesis SDK provides unified **SIMPLE, ADVANCED and RAW APIs**, designed for scientific simulations, interactive 3D applications, game engines and browser-native development environments.
 
-**Current development:** Hardware-specific optimization, strictly lossless asset compression, progressive game delivery and Windows/Linux compatibility.
+**Genesis SDK v0.1.1** is an early public development release.
 
-**Status:** V1.0 in development. Individual capabilities have backend-specific verification coverage; comprehensive platform qualification remains ongoing.
+Install with `npm install physx-web@0.1.1` or `bun add physx-web@0.1.1`.
+
+- [Release notes and downloads](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/releases/tag/v0.1.1)
+- [Unified SDK API and usage guide](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/blob/main/packages/physx-web/DOCS.md)
+- Project contributor: [Tactmax](https://github.com/Tactmax)
+
+**Current focus:** Close the remaining M32 qualification gaps. M31.B HYPERSTREAM frame-pacing remains incomplete; M33 is deferred to V1.1.
+
+**Status:** V0.1.1 is an early development release, not production-ready. Debian 12 WSL2 and selected Windows Node/WASM paths are verified; WSL2 does not qualify bare-metal Linux.
 
 Built upon NVIDIA PhysX, Blast, Flow, Cantera, TChem, Three.js and other open-source technologies. Unofficial integration; no upstream endorsement is implied.
 
