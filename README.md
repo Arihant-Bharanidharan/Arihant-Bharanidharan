@@ -48,22 +48,55 @@ An experimental reasoning-architecture project. Only high-level, non-confidentia
 
 Originally conceived as a web-oriented port of NVIDIA PhysX, the project has evolved into a unified simulation and rendering infrastructure spanning native C++, CUDA, WebAssembly, WebGPU and TypeScript.
 
-| Subsystem | Capabilities |
-|---|---|
-| Physics | Rigid bodies, collision detection, constraints, PBD and FEM |
-| Multiphysics | Fluids, deformables, destruction and coupled simulation |
-| Thermochemistry | Cantera, TChem and chemical kinetics |
-| Rendering | Three.js WebGPU, PBR materials, dynamic lighting and shadows |
-| Advanced graphics | Compute path tracing, global illumination, reflections and subsurface scattering |
-| Atmospheric rendering | Bruneton scattering, volumetric clouds and fog |
-| Image reconstruction | OIDN neural denoising and spatial/temporal reconstruction |
-| Audio | HRTF spatial audio, acoustic occlusion and geometric sound propagation |
-| Animation | Skeletal animation, state machines, inverse kinematics and retargeting |
-| Geometry | Mesh processing, Boolean operations, UV unwrapping and collision cooking |
-| Assets | Multi-format import/export and resource management |
-| World management | Region streaming, checkpoints, recording and replay |
+| Feature area | What it does | How to think about it |
+|---|---|---|
+| Runtime and backends | The SDK discovers available WebGPU, WebAssembly, and native CPU/CUDA routes, then creates a session through one TypeScript facade. | Availability is reported per route and platform; an export alone does not mean that a backend supports it. |
+| Rigid-body physics | Creates and steps bodies using primitive, mesh, and compound shapes; exposes collision filters, materials, ray/sweep/overlap queries, and fixed/revolute joints. | `PhysX.simple` covers common tasks; `PhysX.physics` and subsystem namespaces expose more controls. |
+| Multiphysics | Provides specialized routes for fluids, deformables/FEM, particles, destruction, vehicles, and character systems. | The M30 fluid route uses a Navier–Stokes-based FLIP/APIC solver; other routes have their own backend and qualification status. |
+| Thermochemistry | Connects chemistry contexts and surface-kinetics paths with Cantera oracle and native TChem integrations. | Native TChem CPU/CUDA qualification is limited to the documented Debian WSL2/MX450 setup; applications supply mechanism data. |
+| WebGPU rendering | Provides a Three.js WebGPU renderer path, shared-device resolution, and simulation/render interop helpers. | Physics and rendering have separate resource lifetimes; device sharing follows explicit ownership rules. |
+| Materials and visual effects | Groups PBR-oriented materials, lighting, cascaded/contact shadows, atmospheric transport, clouds, path tracing, and reconstruction/denoising routes. | Optional graphics paths depend on browser, adapter, and installed integrations; check the capability inventory. |
+| Geometry and navigation | Exposes geometry utilities, visual BVH construction, mesh-processing integrations, and a Recast navigation adapter. | A visual acceleration structure is distinct from a cooked physics collider. |
+| Animation | Groups skeletons, clips, animation controllers/state machines, inverse kinematics, and retargeting helpers. | Individual APIs are capability-reported; the SDK does not promise full DCC or game-engine parity. |
+| Audio and acoustics | Provides spatial-audio and mixer-bus routes plus acoustic materials and geometric propagation helpers. | Audio integrations are optional and remain subject to browser and device support. |
+| Assets and streaming | Handles supported asset import/export and collider preparation, with SHA-256-verified lossless region delivery, persistent caching, prefetch, and interrupted-transfer recovery. | Delivery preserves canonical bytes. HYPERSTREAM frame-pacing is still unqualified, so no frame-stall bound is promised. |
+| Authoring and history | Offers project storage, editor transactions, entity handles, timeline checkpoints, and supported serialization/replay routes. | Formats and lifetimes are documented per route; use generation-aware handles and dispose owned resources. |
+| Compute and diagnostics | Exposes WGSL kernel structure checks, native backend discovery/session routes, and capability/telemetry reports. | Kernel exposure and telemetry do not guarantee device execution; unsupported measurements remain unavailable. |
 
 The Genesis SDK provides unified **SIMPLE, ADVANCED and RAW APIs**, designed for scientific simulations, interactive 3D applications, game engines and browser-native development environments.
+
+### How the unified API is organized
+
+- **SIMPLE** (`PhysX.simple`) is the direct path for creating a world, adding bodies, stepping, querying state, and disposing resources.
+- **ADVANCED** (`PhysX.physics` and the subsystem namespaces) exposes backend selection, detailed physics routes, graphics, chemistry, streaming, audio, animation, authoring, and diagnostics.
+- **RAW** (`PhysX.raw`) lazily loads upstream modules when an application needs an interface that has no stable typed facade route.
+
+Use `discoverBackends()`, `getCapabilities()`, and the machine-readable API inventory to see what can run on the current machine. A route marked verified has evidence for a specific configuration; it does not imply support on every GPU, browser, operating system, or backend.
+
+<details>
+<summary>Example: a small WASM simulation</summary>
+
+```ts
+import { PhysX } from "physx-web";
+
+const world = await PhysX.simple.createWorld({ backend: "wasm" });
+try {
+  await PhysX.simple.addGround(world);
+  const ball = await PhysX.simple.addSphere(world, {
+    position: [0, 3, 0], radius: 0.5, mass: 1,
+  });
+  for (let frame = 0; frame < 120; frame += 1) {
+    await PhysX.simple.step(world, 1 / 60);
+  }
+  console.log((await PhysX.simple.getBodies(world)).find((body) => body.id === ball.id));
+} finally {
+  await PhysX.simple.dispose(world);
+}
+```
+
+</details>
+
+For exact signatures and examples, see the [API reference](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/blob/main/packages/physx-web/docs/api-reference.md), [examples](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/blob/main/packages/physx-web/docs/examples.md), [backend matrix](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/blob/main/packages/physx-web/docs/backend-matrix.md), and [limitations](https://github.com/Arihant-Bharanidharan/PhysX-Web_port/blob/main/packages/physx-web/docs/limitations.md).
 
 **Genesis SDK v0.1.1** is an early public development release.
 
